@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>來跟陽浩鈞比首都！</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #0f2b46 0%, #071426 55%, #030914 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* 毛玻璃質感卡片 */
+    .glass-card {
+      background: rgba(15, 32, 56, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .glass-pill {
+      background: rgba(30, 58, 95, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    /* 動態光球背景 */
+    .bg-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+    /* 按鈕微立體感 */
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.45);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-battle {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .btn-battle:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    .btn-battle:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    /* 選項卡片 */
+    .option-btn {
+      background: rgba(30, 48, 76, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: rgba(51, 82, 128, 0.85);
+      border-color: rgba(56, 189, 248, 0.75);
+      transform: translateY(-2px);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .option-correct {
+      background: rgba(16, 185, 129, 0.28) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
+      color: #ecfdf5 !important;
+    }
+    .option-wrong {
+      background: rgba(239, 68, 68, 0.28) !important;
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.32);
+      color: #fef2f2 !important;
+      animation: shake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    .option-dimmed {
+      opacity: 0.48;
+    }
+    /* 動畫 */
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-2px, 0, 0); }
+      20%, 80% { transform: translate3d(4px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+      40%, 60% { transform: translate3d(6px, 0, 0); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s ease-out forwards;
+    }
+    /* 隱藏捲軸但可滑動 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* 國旗陰影 */
+    .flag-frame {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-start py-4 px-3 sm:py-8 sm:px-6">
+  <!-- 背景光暈 -->
+  <div class="bg-orb w-80 h-80 bg-sky-500 -top-20 -left-20"></div>
+  <div class="bg-orb w-96 h-96 bg-indigo-600 bottom-0 -right-24"></div>
+  <div class="bg-orb w-64 h-64 bg-amber-500 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10"></div>
+
+  <!-- 主容器 -->
+  <div class="relative z-10 w-full max-w-3xl flex flex-col gap-4">
+
+    <!-- 頂部導覽列 -->
+    <header class="flex items-center justify-between px-1">
+      <button id="homeLogoBtn" class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/30 text-xl group-hover:scale-105 transition">
+          🌍
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black tracking-tight text-white leading-tight">
+            來跟陽浩鈞比首都！
+          </h1>
+          <p class="text-[11px] sm:text-xs text-sky-300/80 font-medium">全球 195 國 + 台灣 · 即時雙人對決</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span id="highScoreBadge" class="hidden sm:inline-flex items-center gap-1.5 glass-pill px-3 py-1.5 rounded-full text-xs font-semibold text-amber-300">
+          🏆 本次最高 <span id="headerHighScore">0</span>
+        </span>
+        <button id="soundToggleBtn" title="開關音效" class="glass-pill hover:bg-slate-700/60 w-10 h-10 rounded-full flex items-center justify-center text-lg transition cursor-pointer">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- 全域提示訊息（取代 alert） -->
+    <div id="toastBox" class="hidden fixed top-4 left-4 right-4 mx-auto z-50 px-5 py-3 rounded-2xl bg-slate-900/95 border border-sky-400/40 text-white text-sm font-semibold shadow-2xl animate-pop max-w-md text-center"></div>
+
+    <!-- ==================== 視圖 1：首頁 ==================== -->
+    <main id="homeView" class="glass-card rounded-3xl p-5 sm:p-8 flex flex-col gap-6 animate-fade-slide">
+      <!-- 標題區 -->
+      <div class="text-center flex flex-col items-center gap-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wide">
+          ⚔️ 每局 7 題 · 每題 10 秒 · 越快越高分
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-100 to-sky-300 tracking-tight mt-1">
+          來跟陽浩鈞比首都！
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300/90 max-w-md">
+          輸入 4 位數房號即可即時雙人連線 PK，也能自己挑選洲別與模式磨練地理實力！
+        </p>
+      </div>
+
+      <!-- 雙人連線對戰專區 -->
+      <section class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-slate-900/40 border border-amber-400/30 flex flex-col gap-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🔥</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-200">雙人連線對戰（4 位數房號）</h3>
+          </div>
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200">
+            10 秒競速 · 7 題決勝
+          </span>
+        </div>
+
+        <!-- 暱稱輸入 -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="flex-1">
+            <label for="playerNameInput" class="block text-xs text-slate-300 mb-1 font-medium">你的暱稱</label>
+            <input id="playerNameInput" type="text" maxlength="10" placeholder="例如：陽浩鈞 / 挑戰者"
+              class="w-full rounded-xl bg-slate-900/80 border border-slate-600/70 focus:border-amber-400 focus:outline-none px-3.5 py-2.5 text-sm text-white placeholder-slate-500 font-semibold" />
+          </div>
+          <div class="sm:w-44">
+            <label for="battleRegionSelect" class="block text-xs text-slate-300 mb-1 font-medium">對戰題庫範圍</label>
+            <select id="battleRegionSelect"
+              class="w-full rounded-xl bg-slate-900/80 border border-slate-600/70 focus:border-amber-400 focus:outline-none px-3 py-2.5 text-sm text-white font-semibold">
+              <option value="all">全球全挑戰 (196國)</option>
+              <option value="亞洲">亞洲</option>
+              <option value="歐洲">歐洲</option>
+              <option value="非洲">非洲</option>
+              <option value="美洲">美洲（南北美）</option>
+              <option value="大洋洲">大洋洲</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 開房 / 加入 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button id="createRoomBtn" class="btn-battle w-full py-3.5 rounded-xl font-extrabold text-white text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+            <span>🏠</span> 建立房間（取得 4 碼）
+          </button>
+
+          <div class="flex gap-2">
+            <input id="joinCodeInput" type="text" inputmode="numeric" maxlength="4" placeholder="輸入4位房號"
+              class="w-full rounded-xl bg-slate-900/85 border border-slate-600/70 focus:border-sky-400 focus:outline-none px-3 py-2.5 text-center text-base font-black tracking-[0.28em] text-amber-300 placeholder-slate-500" />
+            <button id="joinRoomBtn" class="btn-primary px-5 rounded-xl font-extrabold text-white text-sm whitespace-nowrap cursor-pointer">
+              加入
+            </button>
+          </div>
+        </div>
+        <p id="onlineStatusHint" class="text-[11px] text-slate-300/80 flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-slate-400" id="onlineDot"></span>
+          <span id="onlineStatusText">正在連接即時對戰伺服器…</span>
+        </p>
+      </section>
+
+      <!-- 單人模式設定區 -->
+      <section class="flex flex-col gap-4 pt-1 border-t border-slate-700/60">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold text-sky-200 flex items-center gap-2">
+            <span>🎯</span> 單人自我挑戰
+          </h3>
+          <span class="text-xs text-slate-400">支援鍵盤 1~4 作答</span>
+        </div>
+
+        <!-- 區域選擇 -->
+        <div class="flex flex-col gap-2">
+          <span class="text-xs text-slate-300 font-medium">選擇挑戰區域</span>
+          <div id="regionButtons" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            <button data-region="all" class="region-btn active-chip px-2 py-2 rounded-xl text-xs font-bold border border-sky-400 bg-sky-500/25 text-white cursor-pointer transition">全球(196)</button>
+            <button data-region="亞洲" class="region-btn px-2 py-2 rounded-xl text-xs font-bold border border-slate-600/60 bg-slate-800/60 text-slate-300 hover:text-white cursor-pointer transition">亞洲</button>
+            <button data-region="歐洲" class="region-btn px-2 py-2 rounded-xl text-xs font-bold border border-slate-600/60 bg-slate-800/60 text-slate-300 hover:text-white cursor-pointer transition">歐洲</button>
+            <button data-region="非洲" class="region-btn px-2 py-2 rounded-xl text-xs font-bold border border-slate-600/60 bg-slate-800/60 text-slate-300 hover:text-white cursor-pointer transition">非洲</button>
+            <button data-region="美洲" class="region-btn px-2 py-2 rounded-xl text-xs font-bold border border-slate-600/60 bg-slate-800/60 text-slate-300 hover:text-white cursor-pointer transition">美洲</button>
+            <button data-region="大洋洲" class="region-btn px-2 py-2 rounded-xl text-xs font-bold border border-slate-600/60 bg-slate-800/60 text-slate-300 hover:text-white cursor-pointer transition">大洋洲</button>
+          </div>
+        </div>
+
+        <!-- 單人模式選擇 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button data-mode="classic" class="mode-btn p-3 rounded-2xl border border-sky-400 bg-sky-500/20 text-left cursor-pointer transition">
+            <div class="font-bold text-sm text-white">⚡ 經典競速 (7題)</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">每題10秒，越快越高分</div>
+          </button>
+          <button data-mode="endless" class="mode-btn p-3 rounded-2xl border border-slate-600/60 bg-slate-800/50 text-left cursor-pointer transition">
+            <div class="font-bold text-sm text-white">❤️ 無盡生存</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">3顆愛心，挑戰最高連勝</div>
+          </button>
+          <button data-mode="blitz" class="mode-btn p-3 rounded-2xl border border-slate-600/60 bg-slate-800/50 text-left cursor-pointer transition">
+            <div class="font-bold text-sm text-white">⏱️ 60秒快閃</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">時間內答對越多越好</div>
+          </button>
+        </div>
+
+        <!-- 經典題數選項 -->
+        <div id="classicCountWrap" class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs text-slate-300">題數：</span>
+          <button data-count="7" class="count-btn px-3 py-1 rounded-lg text-xs font-bold bg-sky-500 text-white cursor-pointer">7 題（標準）</button>
+          <button data-count="10" class="count-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600/60 cursor-pointer">10 題</button>
+          <button data-count="20" class="count-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600/60 cursor-pointer">20 題</button>
+          <button data-count="all" class="count-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600/60 cursor-pointer">全部制霸</button>
+        </div>
+
+        <button id="startSoloBtn" class="btn-primary w-full py-3.5 rounded-2xl font-extrabold text-base text-white tracking-wide cursor-pointer">
+          開始單人挑戰 🚀
+        </button>
+      </section>
+    </main>
+
+    <!-- ==================== 視圖 2：連線等待大廳 ==================== -->
+    <section id="lobbyView" class="hidden glass-card rounded-3xl p-6 sm:p-8 flex flex-col items-center gap-6 animate-fade-slide text-center">
+      <div class="flex flex-col items-center gap-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-300">對戰房間已就緒</span>
+        <div class="flex items-center gap-3 mt-1">
+          <div id="lobbyRoomCode" class="text-4xl sm:text-5xl font-black tracking-[0.25em] text-white bg-slate-900/80 border-2 border-amber-400/60 px-6 py-3 rounded-2xl shadow-lg">
+            0000
+          </div>
+          <button id="copyRoomCodeBtn" class="glass-pill hover:bg-slate-700/70 px-3.5 py-3 rounded-xl text-sm font-bold text-sky-300 cursor-pointer">
+            複製
+          </button>
+        </div>
+        <p class="text-xs text-slate-300 mt-2">把這 4 位數房號傳給對手輸入加入！</p>
+      </div>
+
+      <!-- 兩位玩家卡片 -->
+      <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl p-4 bg-slate-900/60 border border-sky-400/40 flex flex-col items-center gap-1.5">
+          <span class="text-2xl">👑</span>
+          <span class="text-xs text-sky-300 font-bold">房主</span>
+          <div id="lobbyHostName" class="text-lg font-black text-white">等待中…</div>
+        </div>
+        <div class="rounded-2xl p-4 bg-slate-900/60 border border-amber-400/40 flex flex-col items-center gap-1.5">
+          <span class="text-2xl" id="lobbyGuestIcon">⏳</span>
+          <span class="text-xs text-amber-300 font-bold">挑戰者</span>
+          <div id="lobbyGuestName" class="text-lg font-black text-slate-400">等待對手加入…</div>
+        </div>
+      </div>
+
+      <div class="w-full flex flex-col sm:flex-row gap-3">
+        <button id="startBattleBtn" disabled class="btn-battle disabled:opacity-40 disabled:cursor-not-allowed flex-1 py-3.5 rounded-xl font-extrabold text-white text-base cursor-pointer">
+          等待對手加入後開始
+        </button>
+        <button id="leaveLobbyBtn" class="glass-pill hover:bg-slate-700/70 px-6 py-3.5 rounded-xl font-bold text-slate-200 cursor-pointer">
+          離開房間
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 3：遊戲進行畫面 ==================== -->
+    <section id="gameView" class="hidden glass-card rounded-3xl p-4 sm:p-7 flex flex-col gap-4 sm:gap-5">
+      <!-- 頂部進度與分數面板 -->
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span id="questionProgressText" class="glass-pill px-3 py-1 rounded-full text-xs font-extrabold text-sky-200">
+              第 1 / 7 題
+            </span>
+            <span id="regionTag" class="px-2.5 py-1 rounded-full bg-slate-800/80 text-[11px] font-bold text-slate-300">
+              亞洲
+            </span>
+            <span id="comboBadge" class="hidden px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[11px] font-black text-amber-300 animate-pop">
+              🔥 2 連勝
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="heartsDisplay" class="hidden text-base tracking-wider">❤️❤️❤️</span>
+            <div class="glass-pill px-3 py-1 rounded-full text-xs font-extrabold text-white">
+              得分 <span id="scoreText" class="text-amber-300 text-sm ml-1">0</span>
+            </div>
+            <button id="quitGameBtn" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded-lg cursor-pointer">
+              離開
+            </button>
+          </div>
+        </div>
+
+        <!-- 雙人即時比分條（對戰模式顯示） -->
+        <div id="battleScoreBar" class="hidden grid grid-cols-2 gap-2.5">
+          <div class="rounded-xl bg-sky-500/15 border border-sky-400/35 px-3 py-2 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="p1StatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></span>
+              <span id="p1NameLabel" class="text-xs font-bold text-sky-100 truncate">玩家1</span>
+            </div>
+            <span id="p1ScoreLabel" class="text-sm font-black text-sky-300 ml-2">0</span>
+          </div>
+          <div class="rounded-xl bg-amber-500/15 border border-amber-400/35 px-3 py-2 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="p2StatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></span>
+              <span id="p2NameLabel" class="text-xs font-bold text-amber-100 truncate">玩家2</span>
+            </div>
+            <span id="p2ScoreLabel" class="text-sm font-black text-amber-300 ml-2">0</span>
+          </div>
+        </div>
+
+        <!-- 倒數計時條（10 秒或 60 秒） -->
+        <div class="flex items-center gap-2.5">
+          <div class="flex-1 h-2.5 rounded-full bg-slate-800/90 overflow-hidden">
+            <div id="timerBar" class="h-full bg-gradient-to-r from-emerald-400 via-sky-400 to-blue-500 transition-all duration-100" style="width: 100%;"></div>
+          </div>
+          <span id="timerText" class="text-xs sm:text-sm font-black tabular-nums text-sky-300 w-12 text-right">10.0s</span>
+        </div>
+      </div>
+
+      <!-- 題目區 -->
+      <div id="questionCard" class="flex flex-col items-center justify-center py-4 sm:py-6 rounded-2xl bg-slate-900/45 border border-slate-700/60 gap-3 animate-fade-slide">
+        <div class="relative flex items-center justify-center">
+          <img id="flagImg" src="" alt="國旗" class="flag-frame w-28 h-20 sm:w-36 sm:h-24 object-cover rounded-xl bg-slate-800" />
+          <div id="flagFallback" class="hidden flag-frame w-28 h-20 sm:w-36 sm:h-24 rounded-xl bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center text-4xl">
+            🏳️
+          </div>
+        </div>
+        <div class="text-center px-3">
+          <p class="text-xs text-slate-400 font-medium mb-1">請問這個國家的首都是？</p>
+          <h2 id="countryNameText" class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+            日本
+          </h2>
+        </div>
+      </div>
+
+      <!-- 四個選項區 -->
+      <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- 由 JS 動態產生 -->
+      </div>
+
+      <!-- 答題結果補充說明 -->
+      <div id="feedbackArea" class="hidden rounded-2xl p-3.5 sm:p-4 bg-slate-900/75 border border-slate-600/60 flex flex-col gap-1.5 animate-fade-slide">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span id="feedbackTitle" class="text-sm font-extrabold"></span>
+          <span id="feedbackPoints" class="text-xs font-black text-amber-300"></span>
+        </div>
+        <p id="feedbackNote" class="text-xs text-slate-300 leading-relaxed hidden"></p>
+      </div>
+
+      <!-- 下一題按鈕（單人手動或對戰自動倒數提示） -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <span id="waitingOpponentText" class="text-xs text-amber-300 font-semibold hidden">
+          ⏳ 等待對手作答或時間結束…
+        </span>
+        <button id="nextQuestionBtn" class="hidden btn-primary ml-auto px-6 py-2.5 rounded-xl font-extrabold text-sm text-white cursor-pointer">
+          下一題 (Enter) →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 4：結算報告 ==================== -->
+    <section id="resultView" class="hidden glass-card rounded-3xl p-6 sm:p-8 flex flex-col gap-5 animate-fade-slide">
+      <div class="text-center flex flex-col items-center gap-2">
+        <div id="resultIcon" class="text-5xl">🏆</div>
+        <h2 id="resultTitle" class="text-2xl sm:text-3xl font-black text-white">地理大師</h2>
+        <p id="resultSubtitle" class="text-sm text-slate-300">挑戰完成！看看你的表現</p>
+      </div>
+
+      <!-- 雙人勝負面板 -->
+      <div id="battleResultPanel" class="hidden grid grid-cols-2 gap-3">
+        <div id="brP1Card" class="rounded-2xl p-4 bg-slate-900/70 border border-slate-600/60 text-center">
+          <div id="brP1Name" class="text-sm font-bold text-sky-200 truncate">玩家1</div>
+          <div id="brP1Score" class="text-3xl font-black text-white mt-1">0</div>
+          <div id="brP1Correct" class="text-xs text-slate-400 mt-0.5">答對 0 / 7</div>
+        </div>
+        <div id="brP2Card" class="rounded-2xl p-4 bg-slate-900/70 border border-slate-600/60 text-center">
+          <div id="brP2Name" class="text-sm font-bold text-amber-200 truncate">玩家2</div>
+          <div id="brP2Score" class="text-3xl font-black text-white mt-1">0</div>
+          <div id="brP2Correct" class="text-xs text-slate-400 mt-0.5">答對 0 / 7</div>
+        </div>
+      </div>
+
+      <!-- 個人統計 -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
+        <div class="rounded-2xl p-3 bg-slate-900/60 border border-slate-700/60">
+          <div class="text-[11px] text-slate-400">總得分</div>
+          <div id="resScore" class="text-xl sm:text-2xl font-black text-amber-300 mt-0.5">0</div>
+        </div>
+        <div class="rounded-2xl p-3 bg-slate-900/60 border border-slate-700/60">
+          <div class="text-[11px] text-slate-400">正確率</div>
+          <div id="resAccuracy" class="text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">0%</div>
+        </div>
+        <div class="rounded-2xl p-3 bg-slate-900/60 border border-slate-700/60">
+          <div class="text-[11px] text-slate-400">最高連勝</div>
+          <div id="resMaxCombo" class="text-xl sm:text-2xl font-black text-sky-300 mt-0.5">0</div>
+        </div>
+      </div>
+
+      <!-- 錯題複習 -->
+      <div id="wrongListWrap" class="hidden flex flex-col gap-2">
+        <h3 class="text-sm font-extrabold text-rose-300 flex items-center gap-1.5">
+          <span>📝</span> 本局錯題複習（<span id="wrongCount">0</span>）
+        </h3>
+        <div id="wrongList" class="max-h-56 overflow-y-auto flex flex-col gap-2 pr-1">
+          <!-- 由 JS 產生 -->
+        </div>
+      </div>
+
+      <!-- 按鈕列 -->
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button id="retryWrongBtn" class="hidden glass-pill hover:bg-rose-500/25 border-rose-400/40 text-rose-200 flex-1 py-3 rounded-xl font-bold text-sm cursor-pointer">
+          重練錯題 🔁
+        </button>
+        <button id="playAgainBtn" class="btn-primary flex-1 py-3 rounded-xl font-extrabold text-sm text-white cursor-pointer">
+          再玩一局 🎮
+        </button>
+        <button id="backHomeBtn" class="glass-pill hover:bg-slate-700/70 px-6 py-3 rounded-xl font-bold text-sm text-slate-200 cursor-pointer">
+          回首頁
+        </button>
+      </div>
+    </section>
+
+    <footer class="text-center text-[11px] text-slate-500 py-2">
+      來跟陽浩鈞比首都！ · 收錄聯合國 193 國 + 梵蒂岡 + 巴勒斯坦 + 台灣（共 196 國）
+    </footer>
+  </div>
+
+  <!-- 主要邏輯（使用 module 整合即時連線 Firestore） -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =====================================================================
+     * 1. 完整全球題庫（聯合國 193 國 + 梵蒂岡 + 巴勒斯坦 + 台灣 = 196 筆）
+     * ===================================================================== */
+    const COUNTRIES = [
+      // ---------- 亞洲 (48 國 + 台灣 = 49 筆) ----------
+      { country: "台灣", capital: "台北", region: "亞洲", code: "TW", note: "額外納入：台灣（中華民國）的實質首都為台北。" },
+      { country: "日本", capital: "東京", region: "亞洲", code: "JP" },
+      { country: "韓國", capital: "首爾", region: "亞洲", code: "KR" },
+      { country: "北韓", capital: "平壤", region: "亞洲", code: "KP" },
+      { country: "中國", capital: "北京", region: "亞洲", code: "CN" },
+      { country: "蒙古", capital: "烏蘭巴托", region: "亞洲", code: "MN" },
+      { country: "越南", capital: "河內", region: "亞洲", code: "VN" },
+      { country: "泰國", capital: "曼谷", region: "亞洲", code: "TH" },
+      { country: "寮國", capital: "永珍", region: "亞洲", code: "LA" },
+      { country: "柬埔寨", capital: "金邊", region: "亞洲", code: "KH" },
+      { country: "緬甸", capital: "奈比多", region: "亞洲", code: "MM", note: "緬甸於 2005 年將首都由仰光遷至奈比多。" },
+      { country: "馬來西亞", capital: "吉隆坡", region: "亞洲", code: "MY", note: "吉隆坡為法定首都，布城為行政中心。" },
+      { country: "新加坡", capital: "新加坡", region: "亞洲", code: "SG", note: "新加坡為城市國家，首都即新加坡。" },
+      { country: "印尼", capital: "雅加達", region: "亞洲", code: "ID", note: "目前法定首都為雅加達，正規劃遷都至努山塔拉。" },
+      { country: "菲律賓", capital: "馬尼拉", region: "亞洲", code: "PH" },
+      { country: "汶萊", capital: "斯里巴加灣市", region: "亞洲", code: "BN" },
+      { country: "東帝汶", capital: "帝力", region: "亞洲", code: "TL" },
+      { country: "印度", capital: "新德里", region: "亞洲", code: "IN" },
+      { country: "巴基斯坦", capital: "伊斯蘭馬巴德", region: "亞洲", code: "PK" },
+      { country: "孟加拉", capital: "達卡", region: "亞洲", code: "BD" },
+      { country: "尼泊爾", capital: "加德滿都", region: "亞洲", code: "NP" },
+      { country: "不丹", capital: "廷布", region: "亞洲", code: "BT" },
+      { country: "斯里蘭卡", capital: "斯里賈亞瓦德納普拉科特", region: "亞洲", code: "LK", note: "斯里賈亞瓦德納普拉科特為行政首都，可倫坡為商業首都。" },
+      { country: "馬爾地夫", capital: "馬列", region: "亞洲", code: "MV" },
+      { country: "阿富汗", capital: "喀布爾", region: "亞洲", code: "AF" },
+      { country: "伊朗", capital: "德黑蘭", region: "亞洲", code: "IR" },
+      { country: "伊拉克", capital: "巴格達", region: "亞洲", code: "IQ" },
+      { country: "沙烏地阿拉伯", capital: "利雅德", region: "亞洲", code: "SA" },
+      { country: "阿拉伯聯合大公國", capital: "阿布達比", region: "亞洲", code: "AE", note: "杜拜是最知名大城，但首都其實是阿布達比！" },
+      { country: "卡達", capital: "杜哈", region: "亞洲", code: "QA" },
+      { country: "科威特", capital: "科威特市", region: "亞洲", code: "KW" },
+      { country: "巴林", capital: "麥納瑪", region: "亞洲", code: "BH" },
+      { country: "阿曼", capital: "馬斯喀特", region: "亞洲", code: "OM" },
+      { country: "葉門", capital: "沙那", region: "亞洲", code: "YE" },
+      { country: "約旦", capital: "安曼", region: "亞洲", code: "JO" },
+      { country: "以色列", capital: "耶路撒冷", region: "亞洲", code: "IL", note: "以色列宣稱耶路撒冷為首都，國際間對其地位仍有爭議。" },
+      { country: "巴勒斯坦", capital: "拉姆安拉", region: "亞洲", code: "PS", note: "巴勒斯坦宣稱東耶路撒冷為首都，實質行政中心位於拉姆安拉。" },
+      { country: "黎巴嫩", capital: "貝魯特", region: "亞洲", code: "LB" },
+      { country: "敘利亞", capital: "大馬士革", region: "亞洲", code: "SY" },
+      { country: "土耳其", capital: "安卡拉", region: "亞洲", code: "TR", note: "伊斯坦堡是最大城，但首都為安卡拉。" },
+      { country: "賽普勒斯", capital: "尼古西亞", region: "亞洲", code: "CY" },
+      { country: "哈薩克", capital: "阿斯塔納", region: "亞洲", code: "KZ", note: "曾更名為努爾蘇丹，2022 年改回阿斯塔納。" },
+      { country: "烏茲別克", capital: "塔什干", region: "亞洲", code: "UZ" },
+      { country: "土庫曼", capital: "阿什哈巴德", region: "亞洲", code: "TM" },
+      { country: "吉爾吉斯", capital: "比什凱克", region: "亞洲", code: "KG" },
+      { country: "塔吉克", capital: "杜尚別", region: "亞洲", code: "TJ" },
+      { country: "亞美尼亞", capital: "葉里溫", region: "亞洲", code: "AM" },
+      { country: "亞塞拜然", capital: "巴庫", region: "亞洲", code: "AZ" },
+      { country: "喬治亞", capital: "提比里斯", region: "亞洲", code: "GE" },
+
+      // ---------- 歐洲 (44 國，含梵蒂岡) ----------
+      { country: "英國", capital: "倫敦", region: "歐洲", code: "GB" },
+      { country: "愛爾蘭", capital: "都柏林", region: "歐洲", code: "IE" },
+      { country: "法國", capital: "巴黎", region: "歐洲", code: "FR" },
+      { country: "德國", capital: "柏林", region: "歐洲", code: "DE" },
+      { country: "義大利", capital: "羅馬", region: "歐洲", code: "IT" },
+      { country: "西班牙", capital: "馬德里", region: "歐洲", code: "ES" },
+      { country: "葡萄牙", capital: "里斯本", region: "歐洲", code: "PT" },
+      { country: "荷蘭", capital: "阿姆斯特丹", region: "歐洲", code: "NL", note: "阿姆斯特丹為憲法首都，中央政府與國會位於海牙。" },
+      { country: "比利時", capital: "布魯塞爾", region: "歐洲", code: "BE" },
+      { country: "盧森堡", capital: "盧森堡市", region: "歐洲", code: "LU" },
+      { country: "瑞士", capital: "伯恩", region: "歐洲", code: "CH", note: "蘇黎世與日內瓦較著名，但聯邦政府所在地是伯恩。" },
+      { country: "奧地利", capital: "維也納", region: "歐洲", code: "AT" },
+      { country: "摩納哥", capital: "摩納哥", region: "歐洲", code: "MC" },
+      { country: "安道爾", capital: "安道爾城", region: "歐洲", code: "AD" },
+      { country: "列支敦斯登", capital: "瓦都茲", region: "歐洲", code: "LI" },
+      { country: "聖馬利諾", capital: "聖馬利諾市", region: "歐洲", code: "SM" },
+      { country: "梵蒂岡", capital: "梵蒂岡", region: "歐洲", code: "VA", note: "全球面積最小的獨立主權國家。" },
+      { country: "馬爾他", capital: "瓦萊塔", region: "歐洲", code: "MT" },
+      { country: "丹麥", capital: "哥本哈根", region: "歐洲", code: "DK" },
+      { country: "挪威", capital: "奧斯陸", region: "歐洲", code: "NO" },
+      { country: "瑞典", capital: "斯德哥爾摩", region: "歐洲", code: "SE" },
+      { country: "芬蘭", capital: "赫爾辛基", region: "歐洲", code: "FI" },
+      { country: "冰島", capital: "雷克雅維克", region: "歐洲", code: "IS", note: "世界上最北的首都。" },
+      { country: "波蘭", capital: "華沙", region: "歐洲", code: "PL" },
+      { country: "捷克", capital: "布拉格", region: "歐洲", code: "CZ" },
+      { country: "斯洛伐克", capital: "布拉提斯拉瓦", region: "歐洲", code: "SK" },
+      { country: "匈牙利", capital: "布達佩斯", region: "歐洲", code: "HU" },
+      { country: "羅馬尼亞", capital: "布加勒斯特", region: "歐洲", code: "RO" },
+      { country: "保加利亞", capital: "索菲亞", region: "歐洲", code: "BG" },
+      { country: "希臘", capital: "雅典", region: "歐洲", code: "GR" },
+      { country: "愛沙尼亞", capital: "塔林", region: "歐洲", code: "EE" },
+      { country: "拉脫維亞", capital: "里加", region: "歐洲", code: "LV" },
+      { country: "立陶宛", capital: "維爾紐斯", region: "歐洲", code: "LT" },
+      { country: "白俄羅斯", capital: "明斯克", region: "歐洲", code: "BY" },
+      { country: "烏克蘭", capital: "基輔", region: "歐洲", code: "UA" },
+      { country: "俄羅斯", capital: "莫斯科", region: "歐洲", code: "RU" },
+      { country: "摩爾多瓦", capital: "基希涅夫", region: "歐洲", code: "MD" },
+      { country: "克羅埃西亞", capital: "薩格勒布", region: "歐洲", code: "HR" },
+      { country: "斯洛維尼亞", capital: "盧比安納", region: "歐洲", code: "SI" },
+      { country: "塞爾維亞", capital: "貝爾格勒", region: "歐洲", code: "RS" },
+      { country: "波士尼亞與赫塞哥維納", capital: "塞拉耶佛", region: "歐洲", code: "BA" },
+      { country: "蒙特內哥羅", capital: "波德戈里察", region: "歐洲", code: "ME" },
+      { country: "北馬其頓", capital: "史高比耶", region: "歐洲", code: "MK" },
+      { country: "阿爾巴尼亞", capital: "地拉那", region: "歐洲", code: "AL" },
+
+      // ---------- 非洲 (54 國) ----------
+      { country: "埃及", capital: "開羅", region: "非洲", code: "EG" },
+      { country: "利比亞", capital: "的黎波里", region: "非洲", code: "LY" },
+      { country: "突尼西亞", capital: "突尼斯", region: "非洲", code: "TN" },
+      { country: "阿爾及利亞", capital: "阿爾及爾", region: "非洲", code: "DZ" },
+      { country: "摩洛哥", capital: "拉巴特", region: "非洲", code: "MA", note: "卡薩布蘭加是最大城，但首都為拉巴特。" },
+      { country: "蘇丹", capital: "喀土穆", region: "非洲", code: "SD" },
+      { country: "南蘇丹", capital: "朱巴", region: "非洲", code: "SS" },
+      { country: "衣索比亞", capital: "阿迪斯阿貝巴", region: "非洲", code: "ET" },
+      { country: "厄利垂亞", capital: "阿斯馬拉", region: "非洲", code: "ER" },
+      { country: "吉布地", capital: "吉布地市", region: "非洲", code: "DJ" },
+      { country: "索馬利亞", capital: "摩加迪休", region: "非洲", code: "SO" },
+      { country: "肯亞", capital: "奈洛比", region: "非洲", code: "KE" },
+      { country: "烏干達", capital: "坎帕拉", region: "非洲", code: "UG" },
+      { country: "坦尚尼亞", capital: "杜篤瑪", region: "非洲", code: "TZ", note: "杜篤瑪為法定首都，三蘭港是最大經濟城市。" },
+      { country: "盧安達", capital: "吉佳利", region: "非洲", code: "RW" },
+      { country: "蒲隆地", capital: "基特加", region: "非洲", code: "BI", note: "2019 年起政治首都由布松布拉遷至基特加。" },
+      { country: "南非", capital: "普利托利亞", region: "非洲", code: "ZA", note: "南非有三座首都：普利托利亞(行政)、開普敦(立法)、布隆泉(司法)。" },
+      { country: "奈及利亞", capital: "阿布賈", region: "非洲", code: "NG", note: "1991 年由拉哥斯遷都至阿布賈。" },
+      { country: "迦納", capital: "阿克拉", region: "非洲", code: "GH" },
+      { country: "象牙海岸", capital: "雅穆蘇克羅", region: "非洲", code: "CI", note: "雅穆蘇克羅為法定首都，阿必尚為經濟首都。" },
+      { country: "塞內加爾", capital: "達卡", region: "非洲", code: "SN" },
+      { country: "甘比亞", capital: "班竹", region: "非洲", code: "GM" },
+      { country: "幾內亞", capital: "柯那克里", region: "非洲", code: "GN" },
+      { country: "幾內亞比索", capital: "比索", region: "非洲", code: "GW" },
+      { country: "獅子山", capital: "自由城", region: "非洲", code: "SL" },
+      { country: "賴比瑞亞", capital: "蒙羅維亞", region: "非洲", code: "LR" },
+      { country: "馬利", capital: "巴馬科", region: "非洲", code: "ML" },
+      { country: "茅利塔尼亞", capital: "諾克少", region: "非洲", code: "MR" },
+      { country: "尼日", capital: "尼阿美", region: "非洲", code: "NE" },
+      { country: "布吉納法索", capital: "瓦加杜古", region: "非洲", code: "BF" },
+      { country: "多哥", capital: "洛美", region: "非洲", code: "TG" },
+      { country: "貝南", capital: "波多諾伏", region: "非洲", code: "BJ" },
+      { country: "喀麥隆", capital: "雅溫德", region: "非洲", code: "CM" },
+      { country: "查德", capital: "恩將納", region: "非洲", code: "TD" },
+      { country: "中非共和國", capital: "班基", region: "非洲", code: "CF" },
+      { country: "加彭", capital: "自由市", region: "非洲", code: "GA" },
+      { country: "赤道幾內亞", capital: "馬拉博", region: "非洲", code: "GQ" },
+      { country: "剛果共和國", capital: "布拉薩", region: "非洲", code: "CG" },
+      { country: "剛果民主共和國", capital: "金夏沙", region: "非洲", code: "CD" },
+      { country: "安哥拉", capital: "盧安達", region: "非洲", code: "AO" },
+      { country: "尚比亞", capital: "路沙卡", region: "非洲", code: "ZM" },
+      { country: "辛巴威", capital: "哈拉雷", region: "非洲", code: "ZW" },
+      { country: "馬拉威", capital: "里朗威", region: "非洲", code: "MW" },
+      { country: "莫三比克", capital: "馬布多", region: "非洲", code: "MZ" },
+      { country: "波札那", capital: "嘉柏隆里", region: "非洲", code: "BW" },
+      { country: "納米比亞", capital: "溫荷克", region: "非洲", code: "NA" },
+      { country: "賴索托", capital: "馬塞盧", region: "非洲", code: "LS" },
+      { country: "史瓦帝尼", capital: "墨巴本", region: "非洲", code: "SZ", note: "台灣在非洲的邦交國，墨巴本為行政首都。" },
+      { country: "馬達加斯加", capital: "安塔那那利佛", region: "非洲", code: "MG" },
+      { country: "模里西斯", capital: "路易港", region: "非洲", code: "MU" },
+      { country: "塞席爾", capital: "維多利亞", region: "非洲", code: "SC" },
+      { country: "葛摩", capital: "莫洛尼", region: "非洲", code: "KM" },
+      { country: "維德角", capital: "培亞", region: "非洲", code: "CV" },
+      { country: "聖多美普林西比", capital: "聖多美", region: "非洲", code: "ST" },
+
+      // ---------- 北美洲 (23 國) ----------
+      { country: "美國", capital: "華盛頓特區", region: "北美洲", code: "US" },
+      { country: "加拿大", capital: "渥太華", region: "北美洲", code: "CA", note: "多倫多與溫哥華較知名，但首都為渥太華。" },
+      { country: "墨西哥", capital: "墨西哥城", region: "北美洲", code: "MX" },
+      { country: "瓜地馬拉", capital: "瓜地馬拉市", region: "北美洲", code: "GT" },
+      { country: "貝里斯", capital: "貝爾墨邦", region: "北美洲", code: "BZ" },
+      { country: "宏都拉斯", capital: "德古西加巴", region: "北美洲", code: "HN" },
+      { country: "薩爾瓦多", capital: "聖薩爾瓦多", region: "北美洲", code: "SV" },
+      { country: "尼加拉瓜", capital: "馬納瓜", region: "北美洲", code: "NI" },
+      { country: "哥斯大黎加", capital: "聖荷西", region: "北美洲", code: "CR" },
+      { country: "巴拿馬", capital: "巴拿馬城", region: "北美洲", code: "PA" },
+      { country: "古巴", capital: "哈瓦那", region: "北美洲", code: "CU" },
+      { country: "牙買加", capital: "京斯敦", region: "北美洲", code: "JM" },
+      { country: "海地", capital: "太子港", region: "北美洲", code: "HT" },
+      { country: "多明尼加", capital: "聖多明哥", region: "北美洲", code: "DO" },
+      { country: "巴哈馬", capital: "拿索", region: "北美洲", code: "BS" },
+      { country: "巴貝多", capital: "布里奇敦", region: "北美洲", code: "BB" },
+      { country: "千里達及托巴哥", capital: "西班牙港", region: "北美洲", code: "TT" },
+      { country: "多米尼克", capital: "羅索", region: "北美洲", code: "DM" },
+      { country: "格瑞那達", capital: "聖喬治", region: "北美洲", code: "GD" },
+      { country: "聖露西亞", capital: "卡斯翠", region: "北美洲", code: "LC" },
+      { country: "聖文森及格瑞那丁", capital: "金斯敦", region: "北美洲", code: "VC" },
+      { country: "聖克里斯多福及尼維斯", capital: "巴斯特爾", region: "北美洲", code: "KN" },
+      { country: "安地卡及巴布達", capital: "聖約翰", region: "北美洲", code: "AG" },
+
+      // ---------- 南美洲 (12 國) ----------
+      { country: "巴西", capital: "巴西利亞", region: "南美洲", code: "BR", note: "里約熱內盧與聖保羅更有名，但首都為巴西利亞。" },
+      { country: "阿根廷", capital: "布宜諾斯艾利斯", region: "南美洲", code: "AR" },
+      { country: "智利", capital: "聖地牙哥", region: "南美洲", code: "CL" },
+      { country: "秘魯", capital: "利馬", region: "南美洲", code: "PE" },
+      { country: "哥倫比亞", capital: "波哥大", region: "南美洲", code: "CO" },
+      { country: "委內瑞拉", capital: "卡拉卡斯", region: "南美洲", code: "VE" },
+      { country: "厄瓜多", capital: "基多", region: "南美洲", code: "EC" },
+      { country: "玻利維亞", capital: "蘇克雷", region: "南美洲", code: "BO", note: "蘇克雷為法定首都，拉巴斯為實質行政首都。" },
+      { country: "巴拉圭", capital: "亞松森", region: "南美洲", code: "PY" },
+      { country: "烏拉圭", capital: "蒙特維多", region: "南美洲", code: "UY" },
+      { country: "蓋亞那", capital: "喬治敦", region: "南美洲", code: "GY" },
+      { country: "蘇利南", capital: "巴拉馬利波", region: "南美洲", code: "SR" },
+
+      // ---------- 大洋洲 (14 國) ----------
+      { country: "澳洲", capital: "坎培拉", region: "大洋洲", code: "AU", note: "雪梨與墨爾本較有名，但首都為折衷興建的坎培拉。" },
+      { country: "紐西蘭", capital: "威靈頓", region: "大洋洲", code: "NZ", note: "奧克蘭是最大城，但首都為威靈頓。" },
+      { country: "巴布亞紐幾內亞", capital: "莫士比港", region: "大洋洲", code: "PG" },
+      { country: "斐濟", capital: "蘇瓦", region: "大洋洲", code: "FJ" },
+      { country: "索羅門群島", capital: "荷尼阿拉", region: "大洋洲", code: "SB" },
+      { country: "萬那杜", capital: "維拉港", region: "大洋洲", code: "VU" },
+      { country: "薩摩亞", capital: "阿皮亞", region: "大洋洲", code: "WS" },
+      { country: "東加", capital: "努瓜婁發", region: "大洋洲", code: "TO" },
+      { country: "帛琉", capital: "恩吉魯穆德", region: "大洋洲", code: "PW", note: "2006 年從科羅爾遷都至恩吉魯穆德。" },
+      { country: "密克羅尼西亞聯邦", capital: "帕利基爾", region: "大洋洲", code: "FM" },
+      { country: "馬紹爾群島", capital: "馬久羅", region: "大洋洲", code: "MH" },
+      { country: "吉里巴斯", capital: "南塔拉瓦", region: "大洋洲", code: "KI" },
+      { country: "諾魯", capital: "亞倫", region: "大洋洲", code: "NR", note: "諾魯無正式首都，亞倫為政府所在地。" },
+      { country: "吐瓦魯", capital: "富納富提", region: "大洋洲", code: "TV" }
+    ];
+
+    /* =====================================================================
+     * 2. Web Audio API 音效引擎
+     * ===================================================================== */
+    let soundMuted = false;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (soundMuted) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === "correct") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880, now + 0.08);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } else if (type === "wrong") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.32);
+      } else if (type === "click") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      }
+    }
+
+    /* =====================================================================
+     * 3. 雲端連線初始化（Firestore，用於 4 位數房號即時對戰）
+     * ===================================================================== */
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'capital-quiz-yang';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isOnlineReady = false;
+
+    async function initCloudBattle() {
+      const dot = document.getElementById("onlineDot");
+      const text = document.getElementById("onlineStatusText");
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          dot.className = "inline-block w-2 h-2 rounded-full bg-amber-400";
+          text.textContent = "目前為離線預覽環境，單人模式可完整遊玩";
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        isOnlineReady = Boolean(currentUser);
+
+        if (isOnlineReady) {
+          dot.className = "inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+          text.textContent = "即時對戰連線已就緒！可直接開房或輸入 4 碼加入";
+        }
+      } catch (err) {
+        console.error("連線初始化失敗:", err);
+        dot.className = "inline-block w-2 h-2 rounded-full bg-rose-400";
+        text.textContent = "對戰伺服器連線異常，仍可使用單人模式";
+      }
+    }
+
+    /* =====================================================================
+     * 4. 工具函式 & 遊戲狀態
+     * ===================================================================== */
+    const $ = (id) => document.getElementById(id);
+    const QUESTION_TIME = 10; // 每題 10 秒
+    const BATTLE_TOTAL = 7;   // 對戰固定 7 題
+
+    let highScore = 0; // 記憶體記錄本次最高分
+    let selectedRegion = "all";
+    let selectedMode = "classic";
+    let selectedCount = 7;
+
+    let currentSession = {
+      isBattle: false,
+      mode: "classic", // classic | endless | blitz
+      questions: [],
+      qIndex: 0,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      correctCount: 0,
+      hearts: 3,
+      wrongItems: [],
+      answered: false,
+      timerId: null,
+      remainingTime: QUESTION_TIME,
+      blitzRemaining: 60
+    };
+
+    // 雙人連線狀態
+    let battle = {
+      roomCode: null,
+      role: null, // "host" | "guest"
+      unsubscribe: null,
+      roomData: null,
+      autoNextTimeout: null,
+      lastShownIndex: -1
+    };
+
+    function showToast(msg, duration = 2600) {
+      const box = $("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add("hidden"), duration);
+    }
+
+    function showView(viewId) {
+      ["homeView", "lobbyView", "gameView", "resultView"].forEach((id) => {
+        $(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function filterPool(region) {
+      if (region === "all") return [...COUNTRIES];
+      if (region === "美洲") {
+        return COUNTRIES.filter((c) => c.region === "北美洲" || c.region === "南美洲");
+      }
+      return COUNTRIES.filter((c) => c.region === region);
+    }
+
+    // 智慧生成 4 個選項（同洲優先干擾）
+    function buildQuestionObj(item) {
+      const sameRegion = COUNTRIES.filter((c) => c.region === item.region && c.capital !== item.capital);
+      const others = COUNTRIES.filter((c) => c.region !== item.region && c.capital !== item.capital);
+      const pool = shuffle(sameRegion).concat(shuffle(others));
+      const distractors = [];
+      for (const candidate of pool) {
+        if (!distractors.includes(candidate.capital)) {
+          distractors.push(candidate.capital);
+        }
+        if (distractors.length === 3) break;
+      }
+      const options = shuffle([item.capital, ...distractors]);
+      return {
+        country: item.country,
+        capital: item.capital,
+        region: item.region,
+        code: item.code,
+        note: item.note || "",
+        options
+      };
+    }
+
+    function getRankTitle(accuracy, score) {
+      if (accuracy === 100 && score >= 5000) return { icon: "👑", title: "世界首都之神" };
+      if (accuracy >= 85) return { icon: "🌍", title: "地理大師" };
+      if (accuracy >= 65) return { icon: "✈️", title: "環球旅人" };
+      if (accuracy >= 40) return { icon: "🧭", title: "冒險初心者" };
+      return { icon: "🗺️", title: "迷路觀光客" };
+    }
+
+    function updateHighScore(score) {
+      if (score > highScore) {
+        highScore = score;
+        $("headerHighScore").textContent = highScore.toLocaleString();
+        $("highScoreBadge").classList.remove("hidden");
+      }
+    }
+
+    /* =====================================================================
+     * 5. 單人遊戲邏輯
+     * ===================================================================== */
+    function startSoloGame(customList = null) {
+      clearTimers();
+      const basePool = customList ? customList : shuffle(filterPool(selectedRegion));
+      let qList = [];
+
+      if (customList) {
+        qList = shuffle(customList).map(buildQuestionObj);
+      } else if (selectedMode === "classic") {
+        const count = selectedCount === "all" ? basePool.length : Math.min(selectedCount, basePool.length);
+        qList = basePool.slice(0, count).map(buildQuestionObj);
+      } else {
+        qList = basePool.map(buildQuestionObj);
+      }
+
+      currentSession = {
+        isBattle: false,
+        mode: customList ? "classic" : selectedMode,
+        questions: qList,
+        qIndex: 0,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        correctCount: 0,
+        hearts: 3,
+        wrongItems: [],
+        answered: false,
+        timerId: null,
+        remainingTime: QUESTION_TIME,
+        blitzRemaining: 60
+      };
+
+      $("battleScoreBar").classList.add("hidden");
+      $("waitingOpponentText").classList.add("hidden");
+      showView("gameView");
+      renderCurrentQuestion();
+      if (currentSession.mode === "blitz") {
+        startBlitzTimer();
+      }
+    }
+
+    function clearTimers() {
+      if (currentSession.timerId) {
+        clearInterval(currentSession.timerId);
+        currentSession.timerId = null;
+      }
+      if (battle.autoNextTimeout) {
+        clearTimeout(battle.autoNextTimeout);
+        battle.autoNextTimeout = null;
+      }
+    }
+
+    function startQuestionTimer() {
+      clearInterval(currentSession.timerId);
+      currentSession.remainingTime = QUESTION_TIME;
+      updateTimerUI(currentSession.remainingTime, QUESTION_TIME);
+
+      const startAt = Date.now();
+      currentSession.timerId = setInterval(() => {
+        const elapsed = (Date.now() - startAt) / 1000;
+        const left = Math.max(0, QUESTION_TIME - elapsed);
+        currentSession.remainingTime = left;
+        updateTimerUI(left, QUESTION_TIME);
+
+        if (left <= 0) {
+          clearInterval(currentSession.timerId);
+          currentSession.timerId = null;
+          if (!currentSession.answered) {
+            handleAnswer(null, true);
+          }
+        }
+      }, 50);
+    }
+
+    function startBlitzTimer() {
+      clearInterval(currentSession.timerId);
+      const endAt = Date.now() + 60000;
+      currentSession.timerId = setInterval(() => {
+        const left = Math.max(0, (endAt - Date.now()) / 1000);
+        currentSession.blitzRemaining = left;
+        updateTimerUI(left, 60);
+        if (left <= 0) {
+          clearInterval(currentSession.timerId);
+          currentSession.timerId = null;
+          finishGame();
+        }
+      }, 100);
+    }
+
+    function updateTimerUI(left, total) {
+      const pct = Math.max(0, Math.min(100, (left / total) * 100));
+      const bar = $("timerBar");
+      bar.style.width = `${pct}%`;
+      if (pct < 30) {
+        bar.className = "h-full bg-gradient-to-r from-rose-500 to-red-400 transition-all duration-75";
+        $("timerText").className = "text-xs sm:text-sm font-black tabular-nums text-rose-400 w-12 text-right";
+      } else if (pct < 60) {
+        bar.className = "h-full bg-gradient-to-r from-amber-400 to-orange-400 transition-all duration-75";
+        $("timerText").className = "text-xs sm:text-sm font-black tabular-nums text-amber-300 w-12 text-right";
+      } else {
+        bar.className = "h-full bg-gradient-to-r from-emerald-400 via-sky-400 to-blue-500 transition-all duration-75";
+        $("timerText").className = "text-xs sm:text-sm font-black tabular-nums text-sky-300 w-12 text-right";
+      }
+      $("timerText").textContent = `${left.toFixed(1)}s`;
+    }
+
+    function renderCurrentQuestion() {
+      const q = currentSession.questions[currentSession.qIndex];
+      if (!q) {
+        finishGame();
+        return;
+      }
+
+      currentSession.answered = false;
+      $("feedbackArea").classList.add("hidden");
+      $("nextQuestionBtn").classList.add("hidden");
+      $("waitingOpponentText").classList.add("hidden");
+
+      const total = currentSession.isBattle ? BATTLE_TOTAL : currentSession.questions.length;
+      $("questionProgressText").textContent =
+        currentSession.mode === "endless" || currentSession.mode === "blitz"
+          ? `第 ${currentSession.qIndex + 1} 題`
+          : `第 ${currentSession.qIndex + 1} / ${total} 題`;
+
+      $("regionTag").textContent = q.region;
+      $("scoreText").textContent = currentSession.score.toLocaleString();
+
+      // 愛心顯示
+      if (currentSession.mode === "endless") {
+        $("heartsDisplay").classList.remove("hidden");
+        $("heartsDisplay").textContent = "❤️".repeat(currentSession.hearts) + "🖤".repeat(3 - currentSession.hearts);
+      } else {
+        $("heartsDisplay").classList.add("hidden");
+      }
+
+      // 連勝徽章
+      if (currentSession.combo >= 2) {
+        $("comboBadge").classList.remove("hidden");
+        $("comboBadge").textContent = `🔥 ${currentSession.combo} 連勝`;
+      } else {
+        $("comboBadge").classList.add("hidden");
+      }
+
+      // 國旗與國家名
+      const img = $("flagImg");
+      const fallback = $("flagFallback");
+      fallback.classList.add("hidden");
+      img.classList.remove("hidden");
+      img.src = `https://flagcdn.com/w160/${q.code.toLowerCase()}.png`;
+      img.onerror = () => {
+        img.classList.add("hidden");
+        fallback.classList.remove("hidden");
+      };
+      $("countryNameText").textContent = q.country;
+
+      // 重新觸發題目動畫
+      const qCard = $("questionCard");
+      qCard.classList.remove("animate-fade-slide");
+      void qCard.offsetWidth;
+      qCard.classList.add("animate-fade-slide");
+
+      // 產生 4 個選項
+      const grid = $("optionsGrid");
+      grid.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn w-full rounded-2xl px-4 py-3.5 sm:py-4 flex items-center gap-3 text-left cursor-pointer";
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-slate-900/70 border border-slate-600/60 flex items-center justify-center text-xs font-black text-sky-300 shrink-0">${idx + 1}</span>
+          <span class="text-sm sm:text-base font-bold text-white leading-snug">${opt}</span>
+        `;
+        btn.addEventListener("click", () => {
+          if (!currentSession.answered) {
+            handleAnswer(opt, false);
+          }
+        });
+        grid.appendChild(btn);
+      });
+
+      if (currentSession.isBattle || currentSession.mode === "classic") {
+        startQuestionTimer();
+      }
+    }
+
+    function handleAnswer(chosen, isTimeout = false) {
+      if (currentSession.answered) return;
+      currentSession.answered = true;
+
+      if (currentSession.isBattle || currentSession.mode === "classic") {
+        clearInterval(currentSession.timerId);
+        currentSession.timerId = null;
+      }
+
+      const q = currentSession.questions[currentSession.qIndex];
+      const isCorrect = !isTimeout && chosen === q.capital;
+
+      let gainedPoints = 0;
+      if (isCorrect) {
+        playSound("correct");
+        currentSession.correctCount += 1;
+        currentSession.combo += 1;
+        if (currentSession.combo > currentSession.maxCombo) {
+          currentSession.maxCombo = currentSession.combo;
+        }
+        // 越快分數越高：基礎 500 + 最多 500 速度加分
+        const speedBonus = currentSession.mode === "blitz"
+          ? 300
+          : Math.round((Math.max(0, currentSession.remainingTime) / QUESTION_TIME) * 500);
+        gainedPoints = 500 + speedBonus;
+        currentSession.score += gainedPoints;
+      } else {
+        playSound("wrong");
+        currentSession.combo = 0;
+        currentSession.wrongItems.push(q);
+        if (currentSession.mode === "endless") {
+          currentSession.hearts = Math.max(0, currentSession.hearts - 1);
+        }
+      }
+
+      $("scoreText").textContent = currentSession.score.toLocaleString();
+      updateHighScore(currentSession.score);
+
+      // 標示選項顏色
+      const buttons = $("optionsGrid").querySelectorAll("button");
+      buttons.forEach((btn) => {
+        btn.disabled = true;
+        const text = btn.querySelectorAll("span")[1].textContent;
+        if (text === q.capital) {
+          btn.classList.add("option-correct");
+        } else if (text === chosen && !isCorrect) {
+          btn.classList.add("option-wrong");
+        } else {
+          btn.classList.add("option-dimmed");
+        }
+      });
+
+      // 顯示回饋
+      const fb = $("feedbackArea");
+      fb.classList.remove("hidden");
+      if (isCorrect) {
+        $("feedbackTitle").textContent = `✅ 答對了！首都就是「${q.capital}」`;
+        $("feedbackTitle").className = "text-sm font-extrabold text-emerald-300";
+        $("feedbackPoints").textContent = `+${gainedPoints} 分`;
+      } else if (isTimeout) {
+        $("feedbackTitle").textContent = `⏰ 時間到！正確答案是「${q.capital}」`;
+        $("feedbackTitle").className = "text-sm font-extrabold text-rose-300";
+        $("feedbackPoints").textContent = `+0 分`;
+      } else {
+        $("feedbackTitle").textContent = `❌ 答錯了！正確答案是「${q.capital}」`;
+        $("feedbackTitle").className = "text-sm font-extrabold text-rose-300";
+        $("feedbackPoints").textContent = `+0 分`;
+      }
+
+      if (q.note) {
+        $("feedbackNote").textContent = `💡 地理小補充：${q.note}`;
+        $("feedbackNote").classList.remove("hidden");
+      } else {
+        $("feedbackNote").classList.add("hidden");
+      }
+
+      if (currentSession.isBattle) {
+        submitBattleAnswer(gainedPoints, isCorrect);
+      } else {
+        // 單人模式顯示下一題按鈕
+        const endEndless = currentSession.mode === "endless" && currentSession.hearts <= 0;
+        const isLast = currentSession.qIndex >= currentSession.questions.length - 1;
+        const nextBtn = $("nextQuestionBtn");
+        nextBtn.textContent = (endEndless || isLast) ? "查看結算報告 🏆" : "下一題 (Enter) →";
+        nextBtn.classList.remove("hidden");
+      }
+    }
+
+    function goNextQuestion() {
+      if (currentSession.mode === "endless" && currentSession.hearts <= 0) {
+        finishGame();
+        return;
+      }
+      if (currentSession.qIndex >= currentSession.questions.length - 1) {
+        finishGame();
+        return;
+      }
+      currentSession.qIndex += 1;
+      renderCurrentQuestion();
+    }
+
+    /* =====================================================================
+     * 6. 雙人連線對戰（4 位數房號）
+     * ===================================================================== */
+    function getRoomDocRef(code) {
+      return doc(db, "artifacts", appId, "public", "data", "capital_rooms", String(code));
+    }
+
+    async function createBattleRoom() {
+      playSound("click");
+      if (!isOnlineReady || !currentUser) {
+        showToast("目前無法連線到對戰伺服器，請先使用單人模式！");
+        return;
+      }
+      const nickname = $("playerNameInput").value.trim() || "陽浩鈞";
+      const region = $("battleRegionSelect").value;
+      const roomCode = String(Math.floor(1000 + Math.random() * 9000));
+      const pool = shuffle(filterPool(region)).slice(0, BATTLE_TOTAL).map(buildQuestionObj);
+
+      const roomData = {
+        code: roomCode,
+        status: "waiting", // waiting | playing | finished
+        region,
+        qIndex: 0,
+        questionsJson: JSON.stringify(pool),
+        host: { uid: currentUser.uid, name: nickname, score: 0, correct: 0, answeredIdx: -1 },
+        guest: null,
+        createdAt: Date.now()
+      };
+
+      try {
+        await setDoc(getRoomDocRef(roomCode), roomData);
+        battle.roomCode = roomCode;
+        battle.role = "host";
+        battle.lastShownIndex = -1;
+        subscribeToRoom(roomCode);
+        showView("lobbyView");
+      } catch (err) {
+        console.error("建立房間失敗:", err);
+        showToast(`建立房間失敗 (${err.code || err.message || "未知錯誤"})`);
+      }
+    }
+
+    async function joinBattleRoom() {
+      playSound("click");
+      if (!isOnlineReady || !currentUser) {
+        showToast("目前無法連線到對戰伺服器，請先使用單人模式！");
+        return;
+      }
+      const code = $("joinCodeInput").value.trim();
+      if (!/^\d{4}$/.test(code)) {
+        showToast("請輸入正確的 4 位數字房號！");
+        return;
+      }
+      const nickname = $("playerNameInput").value.trim() || "挑戰者";
+
+      try {
+        const ref = getRoomDocRef(code);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          showToast("找不到這個房號，請確認房號是否正確！");
+          return;
+        }
+        const data = snap.data();
+        if (data.status !== "waiting") {
+          showToast("這個房間已經開始遊戲囉！");
+          return;
+        }
+        if (data.guest && data.guest.uid !== currentUser.uid) {
+          showToast("這個房間已經滿人囉！");
+          return;
+        }
+
+        await updateDoc(ref, {
+          guest: { uid: currentUser.uid, name: nickname, score: 0, correct: 0, answeredIdx: -1 }
+        });
+
+        battle.roomCode = code;
+        battle.role = "guest";
+        battle.lastShownIndex = -1;
+        subscribeToRoom(code);
+        showView("lobbyView");
+      } catch (err) {
+        console.error("加入房間失敗:", err);
+        showToast(`加入房間失敗 (${err.code || err.message || "未知錯誤"})`);
+      }
+    }
+
+    function subscribeToRoom(code) {
+      if (battle.unsubscribe) {
+        battle.unsubscribe();
+      }
+      battle.unsubscribe = onSnapshot(
+        getRoomDocRef(code),
+        (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          battle.roomData = data;
+          handleRoomUpdate(data);
+        },
+        (err) => {
+          console.error("房間同步錯誤:", err);
+          showToast("房間同步中斷，請重新連線");
+        }
+      );
+    }
+
+    function handleRoomUpdate(data) {
+      // 大廳更新
+      if (data.status === "waiting") {
+        $("lobbyRoomCode").textContent = data.code;
+        $("lobbyHostName").textContent = data.host?.name || "房主";
+        if (data.guest) {
+          $("lobbyGuestIcon").textContent = "🔥";
+          $("lobbyGuestName").textContent = data.guest.name;
+          $("lobbyGuestName").className = "text-lg font-black text-white";
+        } else {
+          $("lobbyGuestIcon").textContent = "⏳";
+          $("lobbyGuestName").textContent = "等待對手加入…";
+          $("lobbyGuestName").className = "text-lg font-black text-slate-400";
+        }
+
+        const startBtn = $("startBattleBtn");
+        if (battle.role === "host") {
+          startBtn.disabled = !data.guest;
+          startBtn.textContent = data.guest ? "開始 7 題對決！⚔️" : "等待對手加入後開始";
+        } else {
+          startBtn.disabled = true;
+          startBtn.textContent = "等待房主按下開始…";
+        }
+        return;
+      }
+
+      // 對戰進行中
+      if (data.status === "playing") {
+        const questions = JSON.parse(data.questionsJson || "[]");
+        if (!currentSession.isBattle || $("gameView").classList.contains("hidden")) {
+          clearTimers();
+          currentSession = {
+            isBattle: true,
+            mode: "classic",
+            questions,
+            qIndex: data.qIndex || 0,
+            score: 0,
+            combo: 0,
+            maxCombo: 0,
+            correctCount: 0,
+            hearts: 3,
+            wrongItems: [],
+            answered: false,
+            timerId: null,
+            remainingTime: QUESTION_TIME,
+            blitzRemaining: 60
+          };
+          $("battleScoreBar").classList.remove("hidden");
+          showView("gameView");
+        }
+
+        // 更新頂部即時雙人比分條
+        const host = data.host;
+        const guest = data.guest || { name: "對手", score: 0, answeredIdx: -1 };
+        $("p1NameLabel").textContent = host.name;
+        $("p1ScoreLabel").textContent = host.score.toLocaleString();
+        $("p1StatusDot").className =
+          host.answeredIdx === data.qIndex
+            ? "w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"
+            : "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0";
+
+        $("p2NameLabel").textContent = guest.name;
+        $("p2ScoreLabel").textContent = guest.score.toLocaleString();
+        $("p2StatusDot").className =
+          guest.answeredIdx === data.qIndex
+            ? "w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"
+            : "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0";
+
+        // 切換到新題目
+        if (battle.lastShownIndex !== data.qIndex) {
+          battle.lastShownIndex = data.qIndex;
+          currentSession.qIndex = data.qIndex;
+          renderCurrentQuestion();
+        }
+
+        // 若雙方都已答完本題，由房主負責在 1.5 秒後推進下一題
+        if (
+          battle.role === "host" &&
+          host.answeredIdx === data.qIndex &&
+          guest.answeredIdx === data.qIndex &&
+          !battle.autoNextTimeout
+        ) {
+          battle.autoNextTimeout = setTimeout(async () => {
+            battle.autoNextTimeout = null;
+            if (data.qIndex >= BATTLE_TOTAL - 1) {
+              await updateDoc(getRoomDocRef(data.code), { status: "finished" });
+            } else {
+              await updateDoc(getRoomDocRef(data.code), { qIndex: data.qIndex + 1 });
+            }
+          }, 1500);
+        }
+        return;
+      }
+
+      // 對戰結束
+      if (data.status === "finished") {
+        finishGame(data);
+      }
+    }
+
+    async function submitBattleAnswer(gainedPoints, isCorrect) {
+      if (!battle.roomCode || !battle.role) return;
+      $("waitingOpponentText").classList.remove("hidden");
+      const fieldPrefix = battle.role === "host" ? "host" : "guest";
+      try {
+        await updateDoc(getRoomDocRef(battle.roomCode), {
+          [`${fieldPrefix}.score`]: currentSession.score,
+          [`${fieldPrefix}.correct`]: currentSession.correctCount,
+          [`${fieldPrefix}.answeredIdx`]: currentSession.qIndex
+        });
+      } catch (err) {
+        console.error("送出對戰成績失敗:", err);
+      }
+    }
+
+    function leaveBattleRoom() {
+      if (battle.unsubscribe) {
+        battle.unsubscribe();
+        battle.unsubscribe = null;
+      }
+      clearTimers();
+      battle.roomCode = null;
+      battle.role = null;
+      battle.roomData = null;
+      battle.lastShownIndex = -1;
+      currentSession.isBattle = false;
+    }
+
+    /* =====================================================================
+     * 7. 結算報告
+     * ===================================================================== */
+    function finishGame(battleFinalData = null) {
+      clearTimers();
+      const total = currentSession.isBattle ? BATTLE_TOTAL : Math.max(1, currentSession.qIndex + (currentSession.answered ? 1 : 0));
+      const accuracy = Math.round((currentSession.correctCount / total) * 100);
+      const rank = getRankTitle(accuracy, currentSession.score);
+
+      $("resScore").textContent = currentSession.score.toLocaleString();
+      $("resAccuracy").textContent = `${accuracy}%`;
+      $("resMaxCombo").textContent = currentSession.maxCombo;
+
+      if (battleFinalData && battleFinalData.host && battleFinalData.guest) {
+        const h = battleFinalData.host;
+        const g = battleFinalData.guest;
+        $("battleResultPanel").classList.remove("hidden");
+        $("brP1Name").textContent = h.name;
+        $("brP1Score").textContent = h.score.toLocaleString();
+        $("brP1Correct").textContent = `答對 ${h.correct} / ${BATTLE_TOTAL}`;
+        $("brP2Name").textContent = g.name;
+        $("brP2Score").textContent = g.score.toLocaleString();
+        $("brP2Correct").textContent = `答對 ${g.correct} / ${BATTLE_TOTAL}`;
+
+        const iWon = (battle.role === "host" && h.score > g.score) || (battle.role === "guest" && g.score > h.score);
+        const isTie = h.score === g.score;
+
+        if (isTie) {
+          $("resultIcon").textContent = "🤝";
+          $("resultTitle").textContent = "勢均力敵！平手！";
+          $("resultSubtitle").textContent = "兩位都是首都百科全書！";
+        } else if (iWon) {
+          $("resultIcon").textContent = "🏆";
+          $("resultTitle").textContent = "太強了！你贏了！";
+          $("resultSubtitle").textContent = "這場首都對決由你稱霸！";
+        } else {
+          $("resultIcon").textContent = "💪";
+          $("resultTitle").textContent = "差一點點！下次贏回來";
+          $("resultSubtitle").textContent = "快看下方錯題複習一下！";
+        }
+      } else {
+        $("battleResultPanel").classList.add("hidden");
+        $("resultIcon").textContent = rank.icon;
+        $("resultTitle").textContent = rank.title;
+        $("resultSubtitle").textContent = `共答對 ${currentSession.correctCount} / ${total} 題`;
+      }
+
+      // 錯題列表
+      const wrongWrap = $("wrongListWrap");
+      const wrongList = $("wrongList");
+      if (currentSession.wrongItems.length > 0) {
+        wrongWrap.classList.remove("hidden");
+        $("wrongCount").textContent = currentSession.wrongItems.length;
+        wrongList.innerHTML = "";
+        currentSession.wrongItems.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-3 rounded-xl bg-slate-900/65 border border-slate-700/60 px-3 py-2";
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="https://flagcdn.com/w40/${item.code.toLowerCase()}.png" alt="${item.country}" class="w-7 h-5 object-cover rounded shrink-0" onerror="this.style.display='none'" />
+              <span class="text-sm font-bold text-white truncate">${item.country}</span>
+            </div>
+            <span class="text-sm font-black text-emerald-400 shrink-0">${item.capital}</span>
+          `;
+          wrongList.appendChild(row);
+        });
+        $("retryWrongBtn").classList.remove("hidden");
+      } else {
+        wrongWrap.classList.add("hidden");
+        $("retryWrongBtn").classList.add("hidden");
+      }
+
+      showView("resultView");
+    }
+
+    /* =====================================================================
+     * 8. 事件綁定
+     * ===================================================================== */
+    $("soundToggleBtn").addEventListener("click", () => {
+      soundMuted = !soundMuted;
+      $("soundToggleBtn").textContent = soundMuted ? "🔇" : "🔊";
+    });
+
+    $("homeLogoBtn").addEventListener("click", () => {
+      leaveBattleRoom();
+      showView("homeView");
+    });
+
+    // 單人區域選擇
+    document.querySelectorAll(".region-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playSound("click");
+        selectedRegion = btn.dataset.region;
+        document.querySelectorAll(".region-btn").forEach((b) => {
+          b.className = b === btn
+            ? "region-btn active-chip px-2 py-2 rounded-xl text-xs font-bold border border-sky-400 bg-sky-500/25 text-white cursor-pointer transition"
+            : "region-btn px-2 py-2 rounded-xl text-xs font-bold border border-slate-600/60 bg-slate-800/60 text-slate-300 hover:text-white cursor-pointer transition";
+        });
+      });
+    });
+
+    // 單人模式選擇
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playSound("click");
+        selectedMode = btn.dataset.mode;
+        document.querySelectorAll(".mode-btn").forEach((b) => {
+          b.className = b === btn
+            ? "mode-btn p-3 rounded-2xl border border-sky-400 bg-sky-500/20 text-left cursor-pointer transition"
+            : "mode-btn p-3 rounded-2xl border border-slate-600/60 bg-slate-800/50 text-left cursor-pointer transition";
+        });
+        $("classicCountWrap").classList.toggle("hidden", selectedMode !== "classic");
+      });
+    });
+
+    // 題數選擇
+    document.querySelectorAll(".count-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playSound("click");
+        selectedCount = btn.dataset.count === "all" ? "all" : Number(btn.dataset.count);
+        document.querySelectorAll(".count-btn").forEach((b) => {
+          b.className = b === btn
+            ? "count-btn px-3 py-1 rounded-lg text-xs font-bold bg-sky-500 text-white cursor-pointer"
+            : "count-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600/60 cursor-pointer";
+        });
+      });
+    });
+
+    $("startSoloBtn").addEventListener("click", () => {
+      playSound("click");
+      startSoloGame();
+    });
+
+    // 連線房間按鈕
+    $("createRoomBtn").addEventListener("click", createBattleRoom);
+    $("joinRoomBtn").addEventListener("click", joinBattleRoom);
+    $("copyRoomCodeBtn").addEventListener("click", () => {
+      const code = $("lobbyRoomCode").textContent.trim();
+      const input = document.createElement("input");
+      input.value = code;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      document.body.removeChild(input);
+      showToast(`已複製房號：${code}`);
+    });
+    $("startBattleBtn").addEventListener("click", async () => {
+      if (battle.role !== "host" || !battle.roomCode) return;
+      playSound("click");
+      await updateDoc(getRoomDocRef(battle.roomCode), { status: "playing", qIndex: 0 });
+    });
+    $("leaveLobbyBtn").addEventListener("click", () => {
+      leaveBattleRoom();
+      showView("homeView");
+    });
+
+    // 遊戲中按鈕
+    $("nextQuestionBtn").addEventListener("click", () => {
+      playSound("click");
+      goNextQuestion();
+    });
+    $("quitGameBtn").addEventListener("click", () => {
+      leaveBattleRoom();
+      showView("homeView");
+    });
+
+    // 結算頁按鈕
+    $("retryWrongBtn").addEventListener("click", () => {
+      playSound("click");
+      const list = [...currentSession.wrongItems];
+      leaveBattleRoom();
+      startSoloGame(list);
+    });
+    $("playAgainBtn").addEventListener("click", () => {
+      playSound("click");
+      leaveBattleRoom();
+      startSoloGame();
+    });
+    $("backHomeBtn").addEventListener("click", () => {
+      playSound("click");
+      leaveBattleRoom();
+      showView("homeView");
+    });
+
+    // 鍵盤快捷鍵：1~4 作答、Enter/Space 下一題
+    window.addEventListener("keydown", (e) => {
+      if ($("gameView").classList.contains("hidden")) return;
+      if (["1", "2", "3", "4"].includes(e.key) && !currentSession.answered) {
+        const idx = Number(e.key) - 1;
+        const btn = $("optionsGrid").querySelectorAll("button")[idx];
+        if (btn) btn.click();
+      } else if ((e.key === "Enter" || e.key === " ") && currentSession.answered && !currentSession.isBattle) {
+        if (!$("nextQuestionBtn").classList.contains("hidden")) {
+          e.preventDefault();
+          $("nextQuestionBtn").click();
+        }
+      }
+    });
+
+    // 啟動連線服務
+    initCloudBattle();
+  </script>
+</body>
+</html>
